@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ШІ-кнопка — ChatGPT і Claude замість Siri</title>
+<meta name="description" content="Одна кнопка — і ChatGPT або Claude відкриваються голосом з кнопки дії iPhone.">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="ШІ-кнопка — ChatGPT і Claude замість Siri">
+<meta property="og:description" content="Одна кнопка — і ШІ голосом з кнопки дії iPhone.">
+<meta property="og:image" content="https://dimonchikk.github.io/ai-knopka/assets/icon-512.png">
+<style>
+  /* ===== НАЛАШТУВАННЯ: встав сюди iCloud-посилання на команди ===== */
+  /* (див. JS нижче — об'єкт LINKS) */
+
+  :root{
+    --bg:#000;
+    --card:#151517;
+    --card2:#1e1e21;
+    --line:#2a2a2e;
+    --text:#fff;
+    --muted:#8e8e93;
+    --gpt:#10a37f;
+    --claude:#d97757;
+    --grad:linear-gradient(135deg,#7b2ff7 0%,#f107a3 45%,#ff7a18 100%);
+    --r:26px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{background:var(--bg)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;
+    color:var(--text);background:var(--bg);
+    min-height:100vh;
+    padding:calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 40px);
+    max-width:520px;margin:0 auto;
+    -webkit-font-smoothing:antialiased;
+  }
+  .glow{
+    position:fixed;inset:-30% -30% auto -30%;height:70vh;z-index:-1;
+    background:radial-gradient(closest-side,rgba(241,7,163,.22),transparent 70%),
+               radial-gradient(closest-side at 70% 40%,rgba(123,47,247,.25),transparent 70%);
+    filter:blur(40px);pointer-events:none;
+  }
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.3px}
+  .logo{width:36px;height:36px;border-radius:10px;display:block}
+  .pill{font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+
+  /* картка-герой */
+  .hero{
+    position:relative;overflow:hidden;border-radius:var(--r);padding:26px 22px 22px;
+    background:#0d0d0f;border:1px solid var(--line);margin-bottom:18px;
+    aspect-ratio:1.586/1;display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;background:var(--grad);opacity:.9;
+    mask:radial-gradient(120% 90% at 110% 110%,#000 30%,transparent 70%);
+    -webkit-mask:radial-gradient(120% 90% at 110% 110%,#000 30%,transparent 70%);
+  }
+  .hero>*{position:relative}
+  .hero h1{font-size:30px;line-height:1.05;font-weight:800;letter-spacing:-.8px}
+  .hero p{color:rgba(255,255,255,.75);font-size:15px;margin-top:8px;max-width:85%}
+  .hero .row{display:flex;justify-content:space-between;align-items:flex-end}
+  .chip{width:44px;height:32px;border-radius:8px;background:linear-gradient(135deg,#d9d9d9,#8a8a8a);opacity:.85}
+  .hero .num{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:14px;letter-spacing:2px;color:rgba(255,255,255,.8)}
+
+  /* перемикач */
+  .seg{display:flex;background:var(--card);border-radius:16px;padding:4px;margin-bottom:18px;border:1px solid var(--line)}
+  .seg button{
+    flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:15px;
+    padding:11px 0;border-radius:12px;cursor:pointer;transition:.2s;
+  }
+  .seg button.on{background:#2c2c30;color:#fff}
+
+  /* картки помічників */
+  .ai{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:14px}
+  .ai[hidden]{display:none}
+  .ai-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .ai-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:22px}
+  .gpt .ai-ico{background:rgba(16,163,127,.15);color:var(--gpt)}
+  .claude .ai-ico{background:rgba(217,119,87,.15);color:var(--claude)}
+  .ai-head h2{font-size:20px;letter-spacing:-.3px}
+  .ai-head span{color:var(--muted);font-size:14px}
+
+  .step{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+  .step:first-of-type{border-top:0}
+  .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted)}
+  .step .t{flex:1;font-size:15px;line-height:1.3}
+  .step .t small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .btn{
+    flex:none;border:0;cursor:pointer;text-decoration:none;font:inherit;font-weight:700;font-size:14px;
+    padding:10px 16px;border-radius:12px;color:#fff;background:#2c2c30;white-space:nowrap;
+    transition:transform .1s;
+  }
+  .btn:active{transform:scale(.96)}
+  .gpt .btn.main{background:var(--gpt)}
+  .claude .btn.main{background:var(--claude)}
+  .btn.off{opacity:.45;pointer-events:none}
+
+  .big{
+    display:block;width:100%;text-align:center;border:0;cursor:pointer;text-decoration:none;
+    font:inherit;font-weight:800;font-size:17px;color:#fff;padding:18px;border-radius:18px;
+    background:var(--grad);margin:6px 0 18px;box-shadow:0 10px 40px rgba(241,7,163,.25);
+  }
+  .big:active{transform:scale(.98)}
+
+  /* інструкція кнопки дії */
+  details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:12px}
+  summary{list-style:none;cursor:pointer;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";color:var(--muted);font-weight:400;transition:.2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details ol{margin:14px 0 2px 20px;color:#d1d1d6;font-size:15px;line-height:1.55}
+  details p{margin-top:12px;color:var(--muted);font-size:14px;line-height:1.5}
+  b.k{color:#fff;background:var(--card2);padding:1px 7px;border-radius:6px;font-weight:600}
+
+  .note{
+    background:rgba(255,122,24,.08);border:1px solid rgba(255,122,24,.25);color:#ffb37a;
+    border-radius:18px;padding:14px 16px;font-size:14px;line-height:1.45;margin-bottom:16px;
+  }
+  .note[hidden]{display:none}
+  footer{text-align:center;color:#48484a;font-size:12px;margin-top:26px}
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,120px);
+    background:#2c2c30;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;transition:.3s;max-width:90%;
+  }
+  .toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<header>
+  <div class="brand"><img class="logo" src="assets/icon.svg" alt="">ШІ-кнопка</div>
+  <div class="pill">для iPhone</div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Siri — на пенсію.</h1>
+    <p>ChatGPT або Claude голосом — одним натисканням кнопки дії.</p>
+  </div>
+  <div class="row">
+    <div class="chip"></div>
+    <div class="num">•••• AI 2026</div>
+  </div>
+</section>
+
+<div class="note" id="notIos" hidden>
+  Відкрий цю сторінку на iPhone у Safari — команди додаються тільки там.
+</div>
+
+<div class="seg" id="seg">
+  <button data-v="both" class="on">Обидва</button>
+  <button data-v="gpt">ChatGPT</button>
+  <button data-v="claude">Claude</button>
+</div>
+
+<!-- ChatGPT -->
+<section class="ai gpt" data-ai="gpt">
+  <div class="ai-head">
+    <div class="ai-ico">G</div>
+    <div><h2>ChatGPT</h2><span>Голосова розмова</span></div>
+  </div>
+  <div class="step">
+    <div class="n">1</div>
+    <div class="t">Встанови застосунок<small>і увійди в акаунт</small></div>
+    <a class="btn" href="https://apps.apple.com/app/id6448311069" target="_blank" rel="noopener">App Store</a>
+  </div>
+  <div class="step">
+    <div class="n">2</div>
+    <div class="t">Додай команду<small>відкриються «Команди» → «Додати»</small></div>
+    <a class="btn main" data-link="gpt" href="#">Додати</a>
+  </div>
+</section>
+
+<!-- Claude -->
+<section class="ai claude" data-ai="claude">
+  <div class="ai-head">
+    <div class="ai-ico">C</div>
+    <div><h2>Claude</h2><span>Голосовий режим</span></div>
+  </div>
+  <div class="step">
+    <div class="n">1</div>
+    <div class="t">Встанови застосунок<small>і увійди в акаунт</small></div>
+    <a class="btn" href="https://apps.apple.com/app/id6473753684" target="_blank" rel="noopener">App Store</a>
+  </div>
+  <div class="step">
+    <div class="n">2</div>
+    <div class="t">Додай команду<small>відкриються «Команди» → «Додати»</small></div>
+    <a class="btn main" data-link="claude" href="#">Додати</a>
+  </div>
+</section>
+
+<a class="big" href="#bind" id="next">Далі: постав на кнопку →</a>
+
+<div id="bind">
+  <details open>
+    <summary>Кнопка дії (iPhone 15 Pro і новіші)</summary>
+    <ol>
+      <li>Відкрий <b class="k">Параметри</b> → <b class="k">Кнопка дії</b></li>
+      <li>Гортай до <b class="k">Швидка команда</b></li>
+      <li>Вибери щойно додану команду</li>
+    </ol>
+    <p>Тепер довге натискання кнопки дії — і ти вже говориш із ШІ.</p>
+  </details>
+
+  <details>
+    <summary>Постукування ззаду (будь-який iPhone 8+)</summary>
+    <ol>
+      <li><b class="k">Параметри</b> → <b class="k">Доступність</b> → <b class="k">Дотик</b></li>
+      <li><b class="k">Постукування ззаду</b> → <b class="k">Двічі</b></li>
+      <li>Вибери команду з ChatGPT або Claude</li>
+    </ol>
+    <p>Двічі стукнув по кришці — відкрився помічник. Зручно, якщо кнопки дії немає.</p>
+  </details>
+
+  <details>
+    <summary>Чому не можна прибрати Siri повністю?</summary>
+    <p>Apple не дає стороннім застосункам «Привіт, Siri» і бічну кнопку. Тому найближча заміна — кнопка дії або постукування ззаду. Сайт також не може сам змінити налаштування iPhone — останній крок робиш ти, це 10 секунд.</p>
+  </details>
+</div>
+
+<footer>Не пов'язано з Apple, OpenAI чи Anthropic · зроблено в Україні 🇺🇦<br><a href="https://github.com/Dimonchikk/ai-knopka" style="color:#636366">GitHub</a></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+  // ===== НАЛАШТУВАННЯ =====
+  // Встав сюди iCloud-посилання на команди (Команди → ⋯ → Поширити → Скопіювати посилання iCloud)
+  const LINKS = {
+    gpt:    "",   // напр. "https://www.icloud.com/shortcuts/xxxxxxxx"
+    claude: ""
+  };
+
+  const toast = (t)=>{const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)};
+
+  // кнопки "Додати"
+  document.querySelectorAll('[data-link]').forEach(a=>{
+    const url = LINKS[a.dataset.link];
+    if(url){ a.href=url; }
+    else{
+      a.addEventListener('click',e=>{
+        e.preventDefault();
+        toast('Посилання на команду ще не додане — відкриваю «Команди»');
+        setTimeout(()=>location.href='shortcuts://create-shortcut',700);
+      });
+    }
+  });
+
+  // перемикач
+  const seg=document.getElementById('seg');
+  seg.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    const v=b.dataset.v;
+    document.querySelectorAll('[data-ai]').forEach(s=>s.hidden = !(v==='both'||v===s.dataset.ai));
+    try{localStorage.setItem('ai-choice',v)}catch(_){}
+  });
+  try{const s=localStorage.getItem('ai-choice'); if(s) seg.querySelector(`[data-v="${s}"]`)?.click()}catch(_){}
+
+  // не iPhone — підказка
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(!ios) document.getElementById('notIos').hidden=false;
+</script>
+</body>
+</html>
