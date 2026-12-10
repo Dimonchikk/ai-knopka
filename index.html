@@ -107,6 +107,15 @@
     background:var(--grad);margin:6px 0 18px;box-shadow:0 10px 40px rgba(241,7,163,.25);
   }
   .big:active{transform:scale(.98)}
+  .gpt .big{background:var(--gpt);box-shadow:0 10px 40px rgba(16,163,127,.25)}
+  .claude .big{background:var(--claude);box-shadow:0 10px 40px rgba(217,119,87,.25)}
+  .big small{display:block;font-weight:500;font-size:13px;opacity:.8;margin-top:2px}
+  .big.soon{background:#2c2c30 !important;box-shadow:none;color:#8e8e93}
+  .hint{color:var(--muted);font-size:14px;line-height:1.5;margin:-6px 0 14px}
+  .hint b{color:#d1d1d6;font-weight:600}
+  .ai details{background:var(--card2);border-radius:18px;padding:14px 16px;margin:4px 0 0}
+  .ai details summary{font-size:15px}
+  .ai details .step{padding:12px 0}
 
   /* інструкція кнопки дії */
   details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:12px}
@@ -142,7 +151,7 @@
 <section class="hero">
   <div>
     <h1>Siri — на пенсію.</h1>
-    <p>Скопіював → вставив → ChatGPT або Claude на кнопці дії.</p>
+    <p>Одна кнопка — і ChatGPT або Claude на кнопці дії.</p>
   </div>
   <div class="row">
     <div class="chip"></div>
@@ -170,53 +179,71 @@
     <div class="t">Встанови застосунок<small>і увійди в акаунт</small></div>
     <a class="btn" href="https://apps.apple.com/app/id6448311069" target="_blank" rel="noopener">App Store</a>
   </div>
-  <div class="step">
-    <div class="n">2</div>
-    <div class="t">Скопіюй<small><code class="cp">ChatGPT</code></small></div>
-    <button class="btn main" data-copy="ChatGPT">Скопіювати</button>
-  </div>
-  <div class="step">
-    <div class="n">3</div>
-    <div class="t">Встав у пошук<small><b>Параметри → Кнопка дії → Елементи керування</b> → 🔍 → «Вставити» → вибери голосовий режим</small></div>
-  </div>
+  <a class="big" data-link="gptVoice" href="#">Встановити швидку команду<small>«ChatGPT голос»</small></a>
+  <p class="hint">«Додати швидку команду» → <b>Параметри → Кнопка дії → Швидка команда</b> → вибери «ChatGPT голос».</p>
+  <details>
+    <summary>Інший спосіб — без команди</summary>
+    <div class="step">
+      <div class="n">1</div>
+      <div class="t">Скопіюй<small><code class="cp">ChatGPT</code></small></div>
+      <button class="btn main" data-copy="ChatGPT">Скопіювати</button>
+    </div>
+    <div class="step">
+      <div class="n">2</div>
+      <div class="t">Встав у пошук<small><b>Параметри → Кнопка дії → Елементи керування</b> → 🔍 → «Вставити» → вибери голосовий режим</small></div>
+    </div>
+  </details>
 </section>
 
 <section class="ai claude" data-ai="claude">
   <div class="ai-head">
     <div class="ai-ico">C</div>
-    <div><h2>Claude</h2><span>Голосовий режим</span></div>
+    <div><h2>Claude</h2><span>Голосова розмова</span></div>
   </div>
   <div class="step">
     <div class="n">1</div>
     <div class="t">Встанови застосунок<small>і увійди в акаунт</small></div>
     <a class="btn" href="https://apps.apple.com/app/id6473753684" target="_blank" rel="noopener">App Store</a>
   </div>
-  <div class="step">
-    <div class="n">2</div>
-    <div class="t">Скопіюй<small><code class="cp">Claude</code></small></div>
-    <button class="btn main" data-copy="Claude">Скопіювати</button>
+  <a class="big" data-link="claudeVoice" href="#">Встановити швидку команду<small>«Claude голос»</small></a>
+  <p class="hint">«Додати швидку команду» → <b>Параметри → Кнопка дії → Швидка команда</b> → вибери «Claude голос».</p>
+  <details>
+    <summary>Інший спосіб — без команди</summary>
+    <div class="step">
+      <div class="n">1</div>
+      <div class="t">Скопіюй<small><code class="cp">Claude</code></small></div>
+      <button class="btn main" data-copy="Claude">Скопіювати</button>
+    </div>
+    <div class="step">
+      <div class="n">2</div>
+      <div class="t">Встав у пошук<small><b>Параметри → Кнопка дії → Елементи керування</b> → 🔍 → «Вставити» → вибери голосовий режим</small></div>
+    </div>
+  </details>
+</section>
+
+<section class="ai claude" data-ai="claude">
+  <div class="ai-head">
+    <div class="ai-ico">S</div>
+    <div><h2>Claude через Siri</h2><span>Питаєш голосом — відповідає вголос</span></div>
   </div>
-  <div class="step">
-    <div class="n">3</div>
-    <div class="t">Встав у пошук<small><b>Параметри → Кнопка дії → Елементи керування</b> → 🔍 → «Вставити» → вибери голосовий режим</small></div>
-  </div>
+  <a class="big" data-link="claudeSiri" href="#">Встановити швидку команду<small>«Клод»</small></a>
+  <p class="hint">Кажеш <b>«Привіт, Siri, Клод»</b> → говориш питання → Claude відповідає голосом Siri. Працює й без кнопки дії, навіть на заблокованому екрані.</p>
 </section>
 
 <div id="bind">
   <details>
     <summary>Немає кнопки дії? Постукування ззаду</summary>
     <ol>
-      <li>Відкрий <b class="k">Команди</b> → <b class="k">＋</b></li>
-      <li>У пошук дій встав скопійоване (ChatGPT або Claude) і вибери голосовий режим → <b class="k">Готово</b></li>
+      <li>Встанови команду кнопкою вище</li>
       <li><b class="k">Параметри</b> → <b class="k">Доступність</b> → <b class="k">Дотик</b> → <b class="k">Постукування ззаду</b> → <b class="k">Двічі</b></li>
-      <li>Вибери щойно створену команду</li>
+      <li>Вибери «Claude голос» або «ChatGPT голос»</li>
     </ol>
     <p>Двічі стукнув по кришці — відкрився помічник. Працює на iPhone 8 і новіших.</p>
   </details>
 
   <details>
     <summary>Чому не можна прибрати Siri повністю?</summary>
-    <p>Apple не дає стороннім застосункам «Привіт, Siri» і бічну кнопку, а сайт не може сам змінити налаштування iPhone. Тому: скопіював → вставив → готово, 10 секунд.</p>
+    <p>Apple не дає стороннім застосункам «Привіт, Siri» і бічну кнопку, а сайт не може сам змінити налаштування iPhone. Тому: натиснув «Встановити» → прив'язав до кнопки → готово, 10 секунд.</p>
   </details>
 </div>
 
@@ -224,6 +251,13 @@
 <div class="toast" id="toast"></div>
 
 <script>
+  // ▼ iCloud-посилання на команди (Команди → затисни → Поширити → «Скопіювати посилання iCloud»)
+  const LINKS = {
+    gptVoice:    '',  // «ChatGPT голос»
+    claudeVoice: '',  // «Claude голос»
+    claudeSiri:  '',  // «Клод» (через Siri)
+  };
+
   const toast = (t)=>{const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)};
 
   // кнопки "Скопіювати"
@@ -246,6 +280,17 @@
         setTimeout(()=>b.textContent='Скопіювати',2500);
       } else toast('Не вдалося скопіювати — виділи текст вручну');
     });
+  });
+
+  // кнопки «Встановити»
+  document.querySelectorAll('[data-link]').forEach(a=>{
+    const url=LINKS[a.dataset.link];
+    if(url){ a.href=url; }
+    else{
+      a.classList.add('soon');
+      a.firstChild.textContent='Скоро ';
+      a.addEventListener('click',e=>{e.preventDefault();toast('Команда скоро буде — поки скористайся «Інший спосіб»')});
+    }
   });
 
   // перемикач
