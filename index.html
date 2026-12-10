@@ -15,8 +15,6 @@
 <meta property="og:description" content="Одна кнопка — і ШІ голосом з кнопки дії iPhone.">
 <meta property="og:image" content="https://dimonchikk.github.io/ai-knopka/assets/icon-512.png">
 <style>
-  /* ===== НАЛАШТУВАННЯ: встав сюди iCloud-посилання на команди ===== */
-  /* (див. JS нижче — об'єкт LINKS) */
 
   :root{
     --bg:#000;
@@ -100,7 +98,8 @@
   .btn:active{transform:scale(.96)}
   .gpt .btn.main{background:var(--gpt)}
   .claude .btn.main{background:var(--claude)}
-  .btn.off{opacity:.45;pointer-events:none}
+  code.cp{display:inline-block;margin-top:6px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:14px;color:#fff;background:var(--card2);border:1px solid var(--line);padding:4px 10px;border-radius:8px;user-select:all;-webkit-user-select:all}
+  .step .t b{color:#d1d1d6;font-weight:600}
 
   .big{
     display:block;width:100%;text-align:center;border:0;cursor:pointer;text-decoration:none;
@@ -143,7 +142,7 @@
 <section class="hero">
   <div>
     <h1>Siri — на пенсію.</h1>
-    <p>ChatGPT або Claude голосом — одним натисканням кнопки дії.</p>
+    <p>Скопіював → вставив → ChatGPT або Claude на кнопці дії.</p>
   </div>
   <div class="row">
     <div class="chip"></div>
@@ -161,7 +160,6 @@
   <button data-v="claude">Claude</button>
 </div>
 
-<!-- ChatGPT -->
 <section class="ai gpt" data-ai="gpt">
   <div class="ai-head">
     <div class="ai-ico">G</div>
@@ -174,12 +172,15 @@
   </div>
   <div class="step">
     <div class="n">2</div>
-    <div class="t">Додай команду<small>відкриються «Команди» → «Додати»</small></div>
-    <a class="btn main" data-link="gpt" href="#">Додати</a>
+    <div class="t">Скопіюй<small><code class="cp">ChatGPT</code></small></div>
+    <button class="btn main" data-copy="ChatGPT">Скопіювати</button>
+  </div>
+  <div class="step">
+    <div class="n">3</div>
+    <div class="t">Встав у пошук<small><b>Параметри → Кнопка дії → Елементи керування</b> → 🔍 → «Вставити» → вибери голосовий режим</small></div>
   </div>
 </section>
 
-<!-- Claude -->
 <section class="ai claude" data-ai="claude">
   <div class="ai-head">
     <div class="ai-ico">C</div>
@@ -192,37 +193,30 @@
   </div>
   <div class="step">
     <div class="n">2</div>
-    <div class="t">Додай команду<small>відкриються «Команди» → «Додати»</small></div>
-    <a class="btn main" data-link="claude" href="#">Додати</a>
+    <div class="t">Скопіюй<small><code class="cp">Claude</code></small></div>
+    <button class="btn main" data-copy="Claude">Скопіювати</button>
+  </div>
+  <div class="step">
+    <div class="n">3</div>
+    <div class="t">Встав у пошук<small><b>Параметри → Кнопка дії → Елементи керування</b> → 🔍 → «Вставити» → вибери голосовий режим</small></div>
   </div>
 </section>
 
-<a class="big" href="#bind" id="next">Далі: постав на кнопку →</a>
-
 <div id="bind">
-  <details open>
-    <summary>Кнопка дії (iPhone 15 Pro і новіші)</summary>
-    <ol>
-      <li>Відкрий <b class="k">Параметри</b> → <b class="k">Кнопка дії</b></li>
-      <li>Гортай до <b class="k">Швидка команда</b></li>
-      <li>Вибери щойно додану команду</li>
-    </ol>
-    <p>Тепер довге натискання кнопки дії — і ти вже говориш із ШІ.</p>
-  </details>
-
   <details>
-    <summary>Постукування ззаду (будь-який iPhone 8+)</summary>
+    <summary>Немає кнопки дії? Постукування ззаду</summary>
     <ol>
-      <li><b class="k">Параметри</b> → <b class="k">Доступність</b> → <b class="k">Дотик</b></li>
-      <li><b class="k">Постукування ззаду</b> → <b class="k">Двічі</b></li>
-      <li>Вибери команду з ChatGPT або Claude</li>
+      <li>Відкрий <b class="k">Команди</b> → <b class="k">＋</b></li>
+      <li>У пошук дій встав скопійоване (ChatGPT або Claude) і вибери голосовий режим → <b class="k">Готово</b></li>
+      <li><b class="k">Параметри</b> → <b class="k">Доступність</b> → <b class="k">Дотик</b> → <b class="k">Постукування ззаду</b> → <b class="k">Двічі</b></li>
+      <li>Вибери щойно створену команду</li>
     </ol>
-    <p>Двічі стукнув по кришці — відкрився помічник. Зручно, якщо кнопки дії немає.</p>
+    <p>Двічі стукнув по кришці — відкрився помічник. Працює на iPhone 8 і новіших.</p>
   </details>
 
   <details>
     <summary>Чому не можна прибрати Siri повністю?</summary>
-    <p>Apple не дає стороннім застосункам «Привіт, Siri» і бічну кнопку. Тому найближча заміна — кнопка дії або постукування ззаду. Сайт також не може сам змінити налаштування iPhone — останній крок робиш ти, це 10 секунд.</p>
+    <p>Apple не дає стороннім застосункам «Привіт, Siri» і бічну кнопку, а сайт не може сам змінити налаштування iPhone. Тому: скопіював → вставив → готово, 10 секунд.</p>
   </details>
 </div>
 
@@ -230,26 +224,28 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  // ===== НАЛАШТУВАННЯ =====
-  // Встав сюди iCloud-посилання на команди (Команди → ⋯ → Поширити → Скопіювати посилання iCloud)
-  const LINKS = {
-    gpt:    "",   // напр. "https://www.icloud.com/shortcuts/xxxxxxxx"
-    claude: ""
-  };
-
   const toast = (t)=>{const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)};
 
-  // кнопки "Додати"
-  document.querySelectorAll('[data-link]').forEach(a=>{
-    const url = LINKS[a.dataset.link];
-    if(url){ a.href=url; }
-    else{
-      a.addEventListener('click',e=>{
-        e.preventDefault();
-        toast('Посилання на команду ще не додане — відкриваю «Команди»');
-        setTimeout(()=>location.href='shortcuts://create-shortcut',700);
-      });
+  // кнопки "Скопіювати"
+  async function copy(text){
+    try{ await navigator.clipboard.writeText(text); return true; }
+    catch(_){
+      const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0,text.length);
+      let ok=false; try{ ok=document.execCommand('copy'); }catch(_){}
+      ta.remove(); return ok;
     }
+  }
+  document.querySelectorAll('[data-copy]').forEach(b=>{
+    b.addEventListener('click',async()=>{
+      const ok=await copy(b.dataset.copy);
+      if(ok){
+        b.textContent='✓ Скопійовано';
+        toast('Тепер: Параметри → Кнопка дії → Елементи керування → встав у пошук');
+        setTimeout(()=>b.textContent='Скопіювати',2500);
+      } else toast('Не вдалося скопіювати — виділи текст вручну');
+    });
   });
 
   // перемикач
